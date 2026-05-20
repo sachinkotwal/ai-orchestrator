@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scheduler
+  namespace: ai-orchestrator
+  labels:
+    app: scheduler
+spec:
+  replicas: 1   # Scheduler is a singleton to avoid duplicate dispatching
+  selector:
+    matchLabels:
+      app: scheduler
+  template:
+    metadata:
+      labels:
+        app: scheduler
+    spec:
+      serviceAccountName: scheduler  # Needs permission to create batch/v1 Jobs
+      containers:
+        - name: scheduler
+          image: ai-orchestrator-scheduler:latest
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ai-orchestrator-secrets
+                  key: database-url
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ai-orchestrator-secrets
+                  key: redis-url
+            - name: LAUNCHER_TYPE
+              value: "kubernetes"
+            - name: K8S_NAMESPACE
+              value: "ai-orchestrator"
+            - name: API_URL
+              value: "http://api.ai-orchestrator.svc.cluster.local"
+            - name: LOG_LEVEL
+              value: "INFO"
+            - name: SCHEDULER_INTERVAL
+              value: "5"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"

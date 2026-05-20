@@ -1,0 +1,42 @@
+# Reference template — KubernetesJobLauncher builds Job specs programmatically.
+# This file documents the structure; labels and env vars are injected by the launcher.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: "worker-<job-id>"
+  namespace: ai-orchestrator
+  labels:
+    app: worker
+    ai-orchestrator/job-id: "<job-id>"
+    ai-orchestrator/job-type: "<job-type>"
+    ai-orchestrator/attempt: "<attempt-number>"
+spec:
+  ttlSecondsAfterFinished: 600
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: worker
+        ai-orchestrator/job-id: "<job-id>"
+        ai-orchestrator/job-type: "<job-type>"
+        ai-orchestrator/attempt: "<attempt-number>"
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: "<image-uri>"
+          command: []  # optional override; omit to use image ENTRYPOINT
+          env:
+            - name: JOB_ID
+              value: "<job-id>"
+            - name: JOB_CONFIG
+              value: "{}"
+            - name: ORCHESTRATOR_API_URL
+              value: "http://api.ai-orchestrator.svc.cluster.local"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

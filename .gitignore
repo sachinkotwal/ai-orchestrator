@@ -1,0 +1,68 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+pip-wheel-metadata/
+
+# === Environment ===
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# === Node / Frontend ===
+node_modules/
+.npm/
+dist/
+.vite/
+*.local
+frontend/dashboard/dist/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# === Testing ===
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# === Alembic ===
+# keep versions/ tracked, but skip compiled output
+services/api/alembic/versions/__pycache__/
+
+# === Logs ===
+*.log
+logs/
+
+# === Docker ===
+.docker/
+
+# === Kubernetes ===
+*.kubeconfig
+kubeconfig
+
+# === macOS ===
+.DS_Store
+.AppleDouble
+.LSOverride

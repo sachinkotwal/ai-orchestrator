@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "worker-sdk"
+version = "0.1.0"
+description = "Launcher abstractions and worker utilities for AI Orchestrator"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0.0",
+    "docker>=7.0.0",
+    "kubernetes>=29.0.0",
+    "requests>=2.31.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["worker_sdk*"]
